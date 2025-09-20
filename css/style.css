@@ -1,0 +1,239 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* Start Header */
+
+:root {
+  --main-color: hsl(226, 25%, 17%);
+  --mainTwo-color: hsl(225, 23%, 24%);
+  --second-color: hsl(3, 71%, 56%);
+  --third-color: hsl(227, 11%, 34%);
+}
+
+* {
+  transition: 0.3s;
+}
+body {
+  font-family: "Noto Sans", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #040918 0%, #091540 100%);
+}
+
+body.light {
+  background: linear-gradient(180deg, #ebf2fc 0%, #eef8f9 100%);
+}
+
+.parent {
+  margin: 10px 30px;
+  width: 85%;
+  position: relative;
+}
+.head {
+  background-color: var(--third-color);
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 1px 1px 5px;
+}
+.head.light {
+  background: hsl(200, 60%, 99%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
+}
+.head div .logo {
+  width: 160px;
+  position: relative;
+  left: 10px;
+  color: white;
+}
+
+.head .themeBtn {
+  position: relative;
+  right: 10px;
+  padding: 6px 8px;
+  background: hsl(227, 17%, 27%);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.head .themeBtn.light {
+  background: hsl(0, 0%, 93%);
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.4);
+}
+.head .themeBtn:hover {
+  background: var(--second-color);
+  position: relative;
+}
+.head div .icon {
+  color: white;
+  position: relative;
+  top: 2px;
+}
+/* End Header */
+
+/* Start Title */
+.title {
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title h2 {
+  color: hsl(200, 60%, 99%);
+  font-size: 25px;
+  margin: 0;
+  cursor: default;
+  user-select: none;
+}
+.title h2.light {
+  color: hsl(227, 75%, 14%);
+}
+.title div ul {
+  display: flex;
+  list-style: none;
+  gap: 7px;
+}
+.title div ul li {
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: var(--main-color);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.title div ul li.light {
+  background: hsl(200, 60%, 99%);
+  color: hsl(200, 60%, 99%);
+}
+
+.title div ul li.active,
+.title div ul li:hover {
+  background: hsl(3, 71%, 56%);
+}
+.title div ul li button {
+  all: unset;
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+}
+.title div ul li button.light {
+  color: hsl(227, 75%, 14%);
+}
+.title div ul li.active button {
+  color: black;
+}
+.title div ul li:hover button {
+  color: hsl(200, 60%, 99%);
+}
+.title div ul li.active:hover button {
+  color: hsl(227, 75%, 14%);
+}
+/* End Title */
+
+/* Start Extensions */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 9px;
+}
+.card-grid .cards {
+  background-color: var(--main-color);
+  padding: 0px 15px;
+  padding-bottom: 20px;
+  border-radius: 20px;
+  border: hsl(226, 11%, 37%) 1px solid;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  position: absolute;
+  transition: 0.3s;
+}
+.card-grid .cards.light {
+  background: hsl(200, 60%, 99%);
+  box-shadow: 0 0px 8px rgba(145, 145, 145, 0.4);
+}
+.card-grid .cards.show {
+  display: block;
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: all;
+  position: relative;
+  transition: .4s;
+}
+.card-grid .cards .title {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  top: 16px;
+}
+.card-grid .cards .flex {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  text-wrap: initial;
+}
+.card-grid h4 {
+  font-size: 22px;
+  color: hsl(200, 60%, 99%);
+  margin: 0;
+}
+.card-grid h4.light {
+  color: hsl(227, 75%, 14%);
+}
+.card-grid p {
+  color: hsl(217, 61%, 90%);
+}
+.card-grid p.light {
+  color: hsl(226, 11%, 37%);
+}
+
+.card-grid .btns {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.card-grid .btns button {
+  all: unset;
+  padding: 10px;
+  background-color: var(--mainTwo-color);
+  border: hsl(226, 11%, 37%) 1px solid;
+  border-radius: 20px;
+  cursor: pointer;
+  color: hsl(217, 61%, 90%);
+  font-weight: 550;
+  transition: 0.2s;
+  position: relative;
+  bottom: 0;
+}
+.card-grid .btns button.light {
+  color: hsl(227, 75%, 14%);
+  background: hsl(200, 60%, 99%);
+  border: 1px solid hsl(217, 61%, 90%);
+}
+.card-grid .btns button.light:hover,
+.card-grid .btns button.active.light,
+.card-grid .btns button.in-active.light {
+  color: hsl(200, 60%, 99%);
+}
+.card-grid .btns button.active {
+  background-color: green;
+  border: none;
+  font-weight: 600;
+}
+.card-grid .btns button.in-active {
+  background-color: hsl(3, 77%, 44%);
+  border: none;
+  font-weight: 600;
+}
+.card-grid .btns button:first-child:hover {
+  background: hsl(3, 77%, 44%);
+  border: hsl(3, 77%, 44%) 1px solid;
+}
+.card-grid .btns button:last-child{
+  color: hsl(200, 60%, 99%);
+}
